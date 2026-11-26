@@ -1,0 +1,35 @@
+[package]
+name = "dhcp_scout"
+version = "0.1.0"
+edition = "2024"
+description = "Desktop app that finds every DHCP server on your network and shows what each one hands out"
+readme = "README.md"
+keywords = ["dhcp", "network", "troubleshooting", "rogue-dhcp", "egui"]
+categories = ["network-programming", "gui"]
+
+# Stand-alone project (not part of a larger Cargo workspace).
+[workspace]
+
+# Small, fast, single-file release build (cargo build --release).
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
+
+[dependencies]
+dns-lookup = "4.0.2"
+eframe = { version = "0.37.0", default-features = false, features = ["default_fonts", "glow"] }
+image = { version = "0.25.10", default-features = false, features = ["png"] }
+serde_json = "1.0.154"
+socket2 = "0.6.5"
+
+[build-dependencies]
+image = { version = "0.25.10", default-features = false, features = ["png", "ico"] }
+
+[target.'cfg(target_env = "msvc")'.build-dependencies]
+embed-resource = "3.0.12"
+
+[target."cfg(windows)".dependencies]
+windows-sys = { version = "0.61.2", features = ["Win32_NetworkManagement_IpHelper"] }
